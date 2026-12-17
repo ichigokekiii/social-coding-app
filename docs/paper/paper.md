@@ -20,8 +20,8 @@ ARANETA, Luis Gabriel C. (QA Engineer / Recorder)</p>
 <br/>
 <p>December 17, 2026</p>
 <br/>
-<p>Repository: https://github.com/ichigokekiii/social-coding-app</p>
-<p>Video and presentation (Google Drive): https://drive.google.com/drive/folders/1F3EgQXsNkPH_W0zPdj-yRqKjtbzEggFk?usp=sharing</p>
+<p>Repository: <a href="https://github.com/ichigokekiii/social-coding-app">https://github.com/ichigokekiii/social-coding-app</a></p>
+<p>Video and presentation (Google Drive): <a href="https://drive.google.com/drive/folders/1F3EgQXsNkPH_W0zPdj-yRqKjtbzEggFk?usp=sharing">https://drive.google.com/drive/folders/1F3EgQXsNkPH_W0zPdj-yRqKjtbzEggFk?usp=sharing</a></p>
 </div>
 
 # 1. Objectives
@@ -122,13 +122,13 @@ The `unittest` documentation (Python Software Foundation, n.d.-a) describes `Tes
 The team worked under Scrum in three sprints. Roles were assigned at the start and stayed fixed for the whole project.
 
 | Role | Member | Responsibilities |
-|----|----|----|
+|---------------------|------------------------|--------------------------------------------|
 | Scrum Leader | ACUESTA, John Constantine C. | Sprint planning, backlog, pull request approvals, Jenkins host, trip-summary feature |
 | Lead Developer / API Integration | CENIZA, Emanuel R. | `api_client.py`, Webex notifier, directions feature |
 | QA Engineer / Recorder | ARANETA, Luis Gabriel C. | Unit tests, Jenkins pipeline testing, input validation feature, meeting notes |
 
 | Sprint | Focus |
-|----|----|
+|----------|--------------------------------------------------------------------|
 | Sprint 1 | REST client (`api_client.py`) and its unit tests |
 | Sprint 2 | Webex notifier (`notifier.py`) and the Jenkins pipeline |
 | Sprint 3 | The three member features, the documentation and the demo video |
@@ -162,7 +162,7 @@ The sequence of one change, from push to Webex message, is shown below.
 
 ## 4.3 Development and Version Control
 
-All code is hosted in the public repository https://github.com/ichigokekiii/social-coding-app. The team used a feature-branch workflow with these branch types:
+All code is hosted in the public repository <https://github.com/ichigokekiii/social-coding-app>. The team used a feature-branch workflow with these branch types:
 
 - `main`: protected. Direct pushes are disabled and a change needs a pull request and one approval.
 - `feature/*`: a new feature, for example a new module.
@@ -334,53 +334,53 @@ To scale this for enterprise use, the team would host Jenkins on a managed serve
 
 Abuelenain, K., Doyle, J., Karneliuk, A., & Jain, V. (2021). *Network programmability and automation fundamentals*. Cisco Press.
 
-Bjorklund, M. (Ed.). (2016). *YANG 1.1 data modeling language* (RFC 7950). Internet Engineering Task Force. https://www.rfc-editor.org/info/rfc7950
+Bjorklund, M. (Ed.). (2016). *YANG 1.1 data modeling language* (RFC 7950). Internet Engineering Task Force. <https://www.rfc-editor.org/info/rfc7950>
 
-Cisco Systems. (n.d.-a). *Messages*. Webex for Developers. Retrieved December 17, 2026, from https://developer.webex.com/docs/api/v1/messages
+Cisco Systems. (n.d.-a). *Messages*. Webex for Developers. Retrieved December 17, 2026, from <https://developer.webex.com/docs/api/v1/messages>
 
-Cisco Systems. (n.d.-b). *Webex bots*. Webex for Developers. Retrieved December 17, 2026, from https://developer.webex.com/docs/bots
+Cisco Systems. (n.d.-b). *Webex bots*. Webex for Developers. Retrieved December 17, 2026, from <https://developer.webex.com/docs/bots>
 
-Enns, R., Bjorklund, M., Schoenwaelder, J., & Bierman, A. (Eds.). (2011). *Network configuration protocol (NETCONF)* (RFC 6241). Internet Engineering Task Force. https://www.rfc-editor.org/info/rfc6241
+Enns, R., Bjorklund, M., Schoenwaelder, J., & Bierman, A. (Eds.). (2011). *Network configuration protocol (NETCONF)* (RFC 6241). Internet Engineering Task Force. <https://www.rfc-editor.org/info/rfc6241>
 
-Fielding, R. T. (2000). *Architectural styles and the design of network-based software architectures* [Doctoral dissertation, University of California, Irvine]. https://ics.uci.edu/~fielding/pubs/dissertation/top.htm
+Fielding, R. T. (2000). *Architectural styles and the design of network-based software architectures* [Doctoral dissertation, University of California, Irvine]. <https://ics.uci.edu/~fielding/pubs/dissertation/top.htm>
 
-Git. (n.d.). *Documentation*. Retrieved December 17, 2026, from https://git-scm.com/doc
+Git. (n.d.). *Documentation*. Retrieved December 17, 2026, from <https://git-scm.com/doc>
 
-GitHub. (n.d.-a). *About pull requests*. GitHub Docs. Retrieved December 17, 2026, from https://docs.github.com/en/pull-requests
+GitHub. (n.d.-a). *About pull requests*. GitHub Docs. Retrieved December 17, 2026, from <https://docs.github.com/en/pull-requests>
 
-GitHub. (n.d.-b). *About merge methods on GitHub*. GitHub Docs. Retrieved December 17, 2026, from https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github
+GitHub. (n.d.-b). *About merge methods on GitHub*. GitHub Docs. Retrieved December 17, 2026, from <https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github>
 
-GitHub. (n.d.-c). *Planning and tracking with Projects*. GitHub Docs. Retrieved December 17, 2026, from https://docs.github.com/en/issues/planning-and-tracking-with-projects
+GitHub. (n.d.-c). *Planning and tracking with Projects*. GitHub Docs. Retrieved December 17, 2026, from <https://docs.github.com/en/issues/planning-and-tracking-with-projects>
 
 Humble, J., & Farley, D. (2010). *Continuous delivery: Reliable software releases through build, test, and deployment automation*. Addison-Wesley.
 
-ipapi.co. (n.d.). *IP address location API*. Retrieved December 17, 2026, from https://ipapi.co/api/
+ipapi.co. (n.d.). *IP address location API*. Retrieved December 17, 2026, from <https://ipapi.co/api/>
 
 Jackson, C., Gooley, J., Iliesiu, A., & Malegaonkar, A. (2020). *Cisco Certified DevNet Associate DEVASC 200-901 official cert guide*. Cisco Press.
 
-Jenkins. (n.d.-a). *Pipeline*. Jenkins User Documentation. Retrieved December 17, 2026, from https://www.jenkins.io/doc/book/pipeline/
+Jenkins. (n.d.-a). *Pipeline*. Jenkins User Documentation. Retrieved December 17, 2026, from <https://www.jenkins.io/doc/book/pipeline/>
 
-Jenkins. (n.d.-b). *Pipeline syntax*. Jenkins User Documentation. Retrieved December 17, 2026, from https://www.jenkins.io/doc/book/pipeline/syntax/
+Jenkins. (n.d.-b). *Pipeline syntax*. Jenkins User Documentation. Retrieved December 17, 2026, from <https://www.jenkins.io/doc/book/pipeline/syntax/>
 
 Kim, G., Humble, J., Debois, P., & Willis, J. (2016). *The DevOps handbook: How to create world-class agility, reliability, and security in technology organizations*. IT Revolution Press.
 
-MapQuest. (n.d.). *Directions API*. MapQuest Developer Network. Retrieved December 17, 2026, from https://developer.mapquest.com/documentation/directions-api/
+MapQuest. (n.d.). *Directions API*. MapQuest Developer Network. Retrieved December 17, 2026, from <https://developer.mapquest.com/documentation/directions-api/>
 
 Masse, M. (2011). *REST API design rulebook*. O'Reilly Media.
 
 Nadeau, T. D., & Gray, K. (2013). *SDN: Software defined networks*. O'Reilly Media.
 
-Open Networking Foundation. (2016). *SDN architecture* (TR-521, Issue 1.1). https://opennetworking.org/wp-content/uploads/2014/10/TR-521_SDN_Architecture_issue_1.1.pdf
+Open Networking Foundation. (2016). *SDN architecture* (TR-521, Issue 1.1). <https://opennetworking.org/wp-content/uploads/2014/10/TR-521_SDN_Architecture_issue_1.1.pdf>
 
 Percival, H., & Gregory, B. (2020). *Architecture patterns with Python: Enabling test-driven development, domain-driven design, and event-driven microservices*. O'Reilly Media.
 
-Python Software Foundation. (n.d.-a). *unittest: Unit testing framework*. Python 3 documentation. Retrieved December 17, 2026, from https://docs.python.org/3/library/unittest.html
+Python Software Foundation. (n.d.-a). *unittest: Unit testing framework*. Python 3 documentation. Retrieved December 17, 2026, from <https://docs.python.org/3/library/unittest.html>
 
-Python Software Foundation. (n.d.-b). *unittest.mock: Mock object library*. Python 3 documentation. Retrieved December 17, 2026, from https://docs.python.org/3/library/unittest.mock.html
+Python Software Foundation. (n.d.-b). *unittest.mock: Mock object library*. Python 3 documentation. Retrieved December 17, 2026, from <https://docs.python.org/3/library/unittest.mock.html>
 
-Reitz, K., & the Requests maintainers. (n.d.). *Requests documentation*. Retrieved December 17, 2026, from https://requests.readthedocs.io/
+Reitz, K., & the Requests maintainers. (n.d.). *Requests documentation*. Retrieved December 17, 2026, from <https://requests.readthedocs.io/>
 
-Schwaber, K., & Sutherland, J. (2020). *The Scrum guide: The definitive guide to Scrum: The rules of the game*. https://scrumguides.org/scrum-guide.html
+Schwaber, K., & Sutherland, J. (2020). *The Scrum guide: The definitive guide to Scrum: The rules of the game*. <https://scrumguides.org/scrum-guide.html>
 
 Stallings, W. (2016). *Foundations of modern networking: SDN, NFV, QoE, IoT, and cloud*. Pearson Education.
 
