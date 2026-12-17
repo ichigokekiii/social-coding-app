@@ -51,7 +51,7 @@ Tests never touch the network; HTTP calls are mocked.
 
 ## CI/CD and Webex
 
-Jenkins watches `main` (polling every minute, plus a GitHub webhook if reachable). On each merge it creates a venv, runs the unit tests, then runs `notifier.py`. The notifier posts a pass or fail message with the commit author, build number, branch and link to the Webex room. If Webex is down, the build result does not change. The bot token and room ID live only in Jenkins credentials (`webex-bot-token`, `webex-room-id`). Setup steps: [docs/jenkins-setup.md](docs/jenkins-setup.md).
+Jenkins watches `main` (polling every minute, plus a GitHub webhook if reachable). On each merge it creates a venv, runs the unit tests, then runs `notifier.py`. The notifier posts a pass or fail message with the commit author, build number, branch and Jenkins build link to the Webex room. If Webex is down, the build result does not change. The bot token and room ID live only in Jenkins credentials (`webex-bot-token`, `webex-room-id`). Setup steps: [docs/jenkins-setup.md](docs/jenkins-setup.md).
 
 ## Branching and commits
 

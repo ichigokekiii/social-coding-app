@@ -61,6 +61,8 @@ def main(argv, env=None, author=None):
             print(f"notifier: Webex returned HTTP {code}", file=sys.stderr)
     except (requests.RequestException, ValueError) as exc:
         print(f"notifier: could not send message: {exc}", file=sys.stderr)
+    except Exception as exc:  # never let the notifier fail the build
+        print(f"notifier: unexpected error: {exc}", file=sys.stderr)
     return 0
 
 

@@ -52,6 +52,12 @@ class MainTests(unittest.TestCase):
             with redirect_stderr(io.StringIO()):
                 self.assertEqual(notifier.main(["FAILURE"], env=env, author="Luis"), 0)
 
+    def test_main_survives_unexpected_error(self):
+        env = {"WEBEX_TOKEN": "t", "WEBEX_ROOM": "r"}
+        with patch("notifier.requests.post", side_effect=RuntimeError("boom")):
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(notifier.main(["FAILURE"], env=env, author="Luis"), 0)
+
     def test_main_announces_given_author(self):
         env = {"WEBEX_TOKEN": "t", "WEBEX_ROOM": "r", "BUILD_NUMBER": "3"}
         with patch("notifier.requests.post") as post:

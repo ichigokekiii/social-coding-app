@@ -4,7 +4,14 @@ def notify(String status) {
         string(credentialsId: 'webex-bot-token', variable: 'WEBEX_TOKEN'),
         string(credentialsId: 'webex-room-id', variable: 'WEBEX_ROOM')
     ]) {
-        sh ".venv/bin/python notifier.py ${status}"
+        // Never let a notify problem change the build result.
+        catchError(buildResult: currentBuild.currentResult, stageResult: 'UNSTABLE') {
+            sh """
+                PY=.venv/bin/python
+                [ -x "\$PY" ] || PY=python3
+                "\$PY" notifier.py ${status} || echo 'notify skipped'
+            """
+        }
     }
 }
 
