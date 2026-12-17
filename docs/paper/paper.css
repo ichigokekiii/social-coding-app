@@ -40,3 +40,19 @@ pre { padding: 8pt 10pt; margin: 8pt 0 14pt; }
 /* Links in the body are blue and underlined; the table of contents stays black. */
 a { color: #0563c1; text-decoration: underline; }
 nav#TOC a { color: #000; text-decoration: none; }
+
+/* Typesetting pass: numbered captions, tables, title page, running header, code blocks */
+body { counter-reset: fig tab; }
+figure { counter-increment: fig; }
+figcaption::before { content: "Figure " counter(fig) ". "; font-weight: bold; }
+table { counter-increment: tab; page-break-inside: auto; border: 0.5pt solid #555; }
+caption { caption-side: top; text-align: left; margin: 0 0 4pt; page-break-after: avoid; }
+caption::before { content: "Table " counter(tab) ". "; font-weight: bold; }
+thead { display: table-header-group; }
+th, td { border: 0.5pt solid #555; }
+th { background: #e9e9e9; }
+tr { page-break-inside: avoid; }
+pre { border: 0.5pt solid #999; border-radius: 2pt; }
+p { orphans: 3; widows: 3; }
+@page { @top-center { content: "Social Coding Collaboration App"; font-family: "Times New Roman", Times, serif; font-size: 10pt; color: #444; } }
+@page :first { @top-center { content: none; } }

@@ -119,7 +119,7 @@ The `unittest` documentation (Python Software Foundation, n.d.-a) describes `Tes
 
 ## 4.1 Team Dynamics and Agile Process
 
-The team worked under Scrum in three sprints. Roles were assigned at the start and stayed fixed for the whole project.
+The team worked under Scrum in three sprints. Roles were assigned at the start and stayed fixed for the whole project. Table 1 lists the roles and Table 2 the sprints.
 
 | Role | Member | Responsibilities |
 |---------------------|------------------------|--------------------------------------------|
@@ -127,15 +127,21 @@ The team worked under Scrum in three sprints. Roles were assigned at the start a
 | Lead Developer / API Integration | CENIZA, Emanuel R. | `api_client.py`, Webex notifier, directions feature |
 | QA Engineer / Recorder | ARANETA, Luis Gabriel C. | Unit tests, Jenkins pipeline testing, input validation feature, meeting notes |
 
+Table: Team roles and responsibilities.
+
 | Sprint | Focus |
 |----------|--------------------------------------------------------------------|
 | Sprint 1 | REST client (`api_client.py`) and its unit tests |
 | Sprint 2 | Webex notifier (`notifier.py`) and the Jenkins pipeline |
 | Sprint 3 | The three member features, the documentation and the demo video |
 
+Table: Sprint focus.
+
 Our class schedules conflict, so the team could not meet daily. Members posted short async check-ins on Messenger and Google Chat (what I did, what I will do, any blockers), and the team met once a week on Google Meet to plan, review and clear blockers. Every CI result arrives in the Webex space, which also serves as a shared status board.
 
 The product backlog is a Kanban board on GitHub Projects with four columns: Backlog, In Progress, In Review and Done. User stories are written in the form "As a ... I want ... so that ...", for example: *As a traveler, I want turn-by-turn directions so that I can follow a route step by step.*
+
+Figure 1 shows the team at a meeting and Figure 2 shows the board.
 
 ![The team at a project meeting.](screenshots/meet-team.png){width=70%}
 
@@ -143,9 +149,7 @@ The product backlog is a Kanban board on GitHub Projects with four columns: Back
 
 ## 4.2 System Architecture
 
-The system is event driven. A member pushes a feature branch to GitHub and opens a pull request. After review, the pull request is squash-merged into `main`. Jenkins, running on the Scrum Leader's MacBook, detects the new commit, checks out the code, builds a virtual environment, runs the unit tests and calls `notifier.py` with the result. The notifier posts to a Webex space. Separately, the CLI application calls the MapQuest and ipapi.co REST APIs.
-
-![System architecture of the Social Coding Collaboration App.](architecture.png){width=60%}
+The system is event driven. A member pushes a feature branch to GitHub and opens a pull request. After review, the pull request is squash-merged into `main`. Jenkins, running on the Scrum Leader's MacBook, detects the new commit, checks out the code, builds a virtual environment, runs the unit tests and calls `notifier.py` with the result. The notifier posts to a Webex space. Separately, the CLI application calls the MapQuest and ipapi.co REST APIs. Figure 3 shows the system.
 
 The components are as follows.
 
@@ -156,7 +160,9 @@ The components are as follows.
 - Member features. Three modules were developed as separate files and added through each member's own pull request: `directions.py` (Emanuel), `validators.py` (Luis) and `trip_summary.py` (John). Because each feature is a new module, three people could work in parallel without editing the same lines.
 - External services. MapQuest Directions v2 (key in the `MAPQUEST_KEY` environment variable), ipapi.co (no key) and the Webex Messages API (bot token). All are called over HTTPS and return JSON.
 
-The sequence of one change, from push to Webex message, is shown below.
+![System architecture of the Social Coding Collaboration App.](architecture.png){width=60%}
+
+Figure 4 shows the sequence of one change, from push to Webex message.
 
 ![Sequence of a change from pull request to Webex notification.](workflow.png){width=75%}
 
@@ -176,7 +182,9 @@ Merge conflicts are rare. Each member's feature is a new module with its own tes
 
 Commit convention. Messages start with a type: `feat:`, `test:`, `fix:`, `docs:` or `chore:`, followed by a short description, for example "feat: add MapQuest route parsing". The type prefix tells a reader what each commit did.
 
-![A pull request with a review and approval before squash and merge.](screenshots/pr-review.png)
+Figure 5 shows a reviewed pull request and Figure 6 shows the commit history.
+
+![A pull request with a review and approval before squash and merge.](screenshots/pr-review.png){width=70%}
 
 ![Commit history on `main` in the public repository, showing the commit type prefixes.](screenshots/commit-history.png){width=85%}
 
@@ -184,7 +192,7 @@ Commit convention. Messages start with a type: `feat:`, `test:`, `fix:`, `docs:`
 
 ### Test plan
 
-The unit tests run without the network. Every HTTP call is replaced by a mock, so the tests give the same result on every machine and never use the MapQuest key or the Webex token. The two files on `main` contain 23 tests in total, and each member's feature arrives with its own test file.
+The unit tests run without the network. Every HTTP call is replaced by a mock, so the tests give the same result on every machine and never use the MapQuest key or the Webex token. The two files on `main` contain 23 tests in total, and each member's feature arrives with its own test file. Table 3 lists the tests.
 
 | Module | Test file | What it proves |
 |----|----|----|
@@ -193,6 +201,8 @@ The unit tests run without the network. Every HTTP call is replaced by a mock, s
 | `directions.py` (Emanuel's pull request) | `test_directions.py` | Narratives are returned in order; the key is read from the environment; missing legs or a bad status code raise `ApiError`; the CLI prints numbered steps |
 | `validators.py` (Luis's pull request) | `test_validators.py` | Spaces are stripped; empty or identical places are rejected; IPv4, IPv6 and blank addresses are handled; a bad address is rejected |
 | `trip_summary.py` (John's pull request) | `test_trip_summary.py` | The table shows miles and kilometres; missing fuel shows `n/a`; both units are requested; errors return 1; the output is ASCII |
+
+Table: Unit tests by module.
 
 ### Mocking
 
@@ -284,13 +294,13 @@ def send_webex_message(text, token, room_id, session=requests):
     return resp.status_code
 ```
 
-The message names the commit author (read from `git log -1 --format=%an`), the branch, the build number and the build URL. The Webex payload uses the `markdown` field, so the author name is shown in bold.
+The message names the commit author (read from `git log -1 --format=%an`), the branch, the build number and the build URL. The Webex payload uses the `markdown` field, so the author name is shown in bold. Figure 7 shows the stage view of a passing build, Figure 8 shows the Webex space and Figure 9 shows a failed build.
 
-![Jenkins stage view of build #1 on `main`. Every stage passed, including the Post Actions stage that sends the Webex message.](screenshots/jenkins-stage-view.png){width=90%}
+![Jenkins stage view of build #1 on `main`. Every stage passed, including the Post Actions stage that sends the Webex message.](screenshots/jenkins-stage-view.png){width=70%}
 
-![The Webex space after two builds. The bot reports a passing build on `main` and a failing build on a demo branch, and each message names the commit author.](screenshots/webex-space.png){width=80%}
+![The Webex space after two builds. The bot reports a passing build on `main` and a failing build on a demo branch, and each message names the commit author.](screenshots/webex-space.png){width=70%}
 
-![A failed Jenkins build. The Run Unit Tests stage fails on a deliberately broken test, so the build is red.](screenshots/jenkins-failed-build.png){width=90%}
+![A failed Jenkins build. The Run Unit Tests stage fails on a deliberately broken test, so the build is red.](screenshots/jenkins-failed-build.png){width=85%}
 
 # 5. Conclusion with Recommendation
 
@@ -300,7 +310,7 @@ The Social Coding Collaboration App met its general objective: a collaboratively
 
 1. Collaborative CLI tool. `api_client.py` queries MapQuest and ipapi.co, and three further modules (`directions.py`, `validators.py`, `trip_summary.py`) were added through the members' own pull requests.
 2. Jenkins pipeline. The `Jenkinsfile` triggers on new commits with `pollSCM` and `githubPush()` and runs Checkout, Install and Run Unit Tests.
-3. Webex integration. `notifier.py` posts the result, the commit author, the branch and the build link to the Webex space, as the Webex space screenshot shows.
+3. Webex integration. `notifier.py` posts the result, the commit author, the branch and the build link to the Webex space, as Figure 8 shows.
 4. Unit testing. `test_api_client.py` and `test_notifier.py` hold 23 mocked tests that run in the pipeline, and each member contributes tests for their feature.
 5. Version control. `main` is protected, merges are squash-merges after review, and the commit history carries the `feat:`, `test:`, `fix:` and `docs:` conventions.
 
