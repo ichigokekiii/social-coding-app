@@ -2,7 +2,7 @@
 
 A small Python tool that looks up driving routes (MapQuest) and IP locations (ipapi.co). The real point is the workflow around it: every change goes through a pull request, Jenkins tests every merge to `main`, and a Webex message tells the team who broke or fixed the build.
 
-GitHub: `<GITHUB_REPO_URL>`  |  Video: `<VIDEO_LINK>`
+GitHub: <https://github.com/ichigokekiii/social-coding-app>  |  Video (Google Drive folder): <https://drive.google.com/drive/folders/1F3EgQXsNkPH_W0zPdj-yRqKjtbzEggFk?usp=sharing>
 
 ## Team
 
