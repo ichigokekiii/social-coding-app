@@ -36,7 +36,7 @@ To design and develop a Social Coding Collaboration App that automates the integ
 2. To configure a Jenkins pipeline that triggers on every new commit on `main` (the job is configured for `*/main`), creates a Python virtual environment, installs the dependencies and runs the unit tests, so that every team contribution is integrated and checked automatically.
 3. To integrate the Webex Messages API into the Jenkins post-build step through `notifier.py`, so that a passed or failed build is announced in a shared Webex space and names the contributing team member.
 4. To apply Python unit testing with the `unittest` framework, with HTTP calls mocked, to validate each feature before it is merged.
-5. To demonstrate effective use of version control through GitHub: a protected `main` branch, pull request review, squash merges and a commit history that shows each member's individual contribution across three Agile sprints.
+5. To demonstrate effective use of version control through GitHub: a protected `main` branch, pull request review, squash merges and each member's own pull request and squash-merged commit under their own name.
 
 # 2. Scope and Limitations
 
@@ -91,7 +91,7 @@ The Requests documentation (Reitz & the Requests maintainers, n.d.) describes `r
 
 The MapQuest Directions API documentation (MapQuest, n.d.) specifies the `/directions/v2/route` endpoint, the `key`, `from`, `to` and `unit` parameters and the `route` object in the response, with `distance`, `formattedTime` and `fuelUsed`. `get_route_info` is built directly from it, and it also reads the `statuscode` field of the `info` object, where a nonzero value means the route request failed even though the HTTP status is 200. Emanuel's directions feature reads the turn-by-turn `maneuvers` of the same response.
 
-The ipapi.co documentation (ipapi.co, n.d.) describes an unauthenticated JSON endpoint that returns the location of an IP address, including `city`, `region`, `country_name`, `latitude`, `longitude` and `org`. `get_ip_location` returns exactly those fields. The documentation also states that the free service is rate limited, which is why a shared IP address can receive HTTP 429, a case our code reports as a clean `ApiError`.
+The ipapi.co documentation (ipapi.co, n.d.) describes an unauthenticated JSON endpoint that returns the location of an IP address, including `ip`, `city`, `region`, `country_name`, `latitude`, `longitude` and `org`. `get_ip_location` returns exactly those fields. The documentation also states that the free service is rate limited, which is why a shared IP address can receive HTTP 429, a case our code reports as a clean `ApiError`.
 
 The Webex developer documentation for the Messages API (Cisco Systems, n.d.-a) defines `https://webexapis.com/v1/messages`, the `Bearer` token in the `Authorization` header and a JSON body with `roomId` and `markdown`. The bot guide (Cisco Systems, n.d.-b) explains how a bot account gets a token and must be added to a space before it can post. `send_webex_message` in `notifier.py` is a direct implementation of that request, and the bot setup steps in `docs/jenkins-setup.md` follow the bot guide.
 
@@ -103,7 +103,7 @@ Kim et al. (2016) describe the Three Ways of DevOps: flow of work from developme
 
 The Jenkins documentation on Pipeline (Jenkins, n.d.-a) and on pipeline syntax (Jenkins, n.d.-b) covers declarative pipelines, the `triggers` block with `pollSCM` and `githubPush`, `post` conditions, and `withCredentials` for injecting secrets without writing them in the file. We used all four. The same documentation describes `catchError`, which we use so that a failing notification step cannot change the result of the build.
 
-The GitHub documentation on pull requests (GitHub, n.d.-a) and on merge methods (GitHub, n.d.-b) explains branch protection, required approvals and the three merge methods. We rely on it for two rules: `main` requires a pull request and one approval, and merges use "Squash and merge". The second rule has a practical reason described in Section 5, because it decides which name appears in the Webex message. The Git documentation (Git, n.d.) is the reference for the branching, committing and `git log` commands the team used, including `git log -1 --format=%an`, which `notifier.py` runs to find the commit author.
+The GitHub documentation on pull requests (GitHub, n.d.-a) and on merge methods (GitHub, n.d.-b) explains branch protection, required approvals and the three merge methods. We rely on it for two rules: `main` requires a pull request and one approval, and merges use "Squash and merge". The second rule has a practical reason described in Sections 4.3 and 5, because it decides which name appears in the Webex message. The Git documentation (Git, n.d.) is the reference for the branching, committing and `git log` commands the team used, including `git log -1 --format=%an`, which `notifier.py` runs to find the commit author.
 
 ## 3.4 Agile, Scrum and Software Testing
 
