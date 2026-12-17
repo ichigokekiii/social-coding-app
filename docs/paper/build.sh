@@ -34,8 +34,8 @@ meet-team.png|Team on Google Meet
 LIST
 
 # 3. PDF (required) and docx (optional).
-bash "$DOCS/build_pdf.sh" "$HERE/paper.md" "$HERE/IT26210-Final-Documentation.pdf" "$HERE/paper.css" || exit 1
-if ! pandoc "$HERE/paper.md" --resource-path="$HERE" -o "$HERE/IT26210-Final-Documentation.docx"; then
+bash "$DOCS/build_pdf.sh" "$HERE/paper.md" "$HERE/Group 1_IT26210-Final-Documentation.pdf" "$HERE/paper.css" || exit 1
+if ! pandoc "$HERE/paper.md" --resource-path="$HERE" -o "$HERE/Group 1_IT26210-Final-Documentation.docx"; then
   echo "warning: docx step failed; skipping" >&2
 fi
 echo "done"

@@ -35,7 +35,7 @@ figure { margin: 14pt 0 16pt; }
 img { margin: 10pt auto 6pt; }
 figcaption { margin: 4pt 0 10pt; }
 pre { padding: 8pt 10pt; margin: 8pt 0 14pt; }
-.refs p { margin-bottom: 9pt; }
+.refs p { margin-bottom: 7pt; }
 
 /* Links in the body are blue and underlined; the table of contents stays black. */
 a { color: #0563c1; text-decoration: underline; }
