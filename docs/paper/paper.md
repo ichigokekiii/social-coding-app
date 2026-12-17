@@ -33,7 +33,7 @@ To design and develop a Social Coding Collaboration App that automates the integ
 ## Specific Objectives
 
 1. To implement a collaborative Python command line (CLI) tool, hosted on a shared GitHub repository, that queries the MapQuest Directions API and ipapi.co, so that every team member can add a feature through a branch and a pull request following Agile Scrum practices.
-2. To configure a Jenkins pipeline that triggers on every new commit on `main`, creates a Python virtual environment, installs the dependencies and runs the unit tests, so that every team contribution is integrated and checked automatically.
+2. To configure a Jenkins pipeline that triggers on every new commit on `main` (the job is configured for `*/main`), creates a Python virtual environment, installs the dependencies and runs the unit tests, so that every team contribution is integrated and checked automatically.
 3. To integrate the Webex Messages API into the Jenkins post-build step through `notifier.py`, so that a passed or failed build is announced in a shared Webex space and names the contributing team member.
 4. To apply Python unit testing with the `unittest` framework, with HTTP calls mocked, to validate each feature before it is merged.
 5. To demonstrate effective use of version control through GitHub: a protected `main` branch, pull request review, squash merges and a commit history that shows each member's individual contribution across three Agile sprints.
@@ -75,11 +75,11 @@ The Open Networking Foundation (2016) describes the SDN architecture as a set of
 
 Stallings (2016) covers SDN, network functions virtualization and cloud networking, and explains how programmable abstractions reduce the operational work of running a network. We use it as background for the course goal of automating repetitive work, which in this project is running tests and announcing results after each merge.
 
-Nadeau and Gray (2013) trace SDN from OpenFlow to commercial products and show how a central controller gives network-wide visibility through APIs. Their account of the northbound REST interface is the closest match to what we built, because every external call in our code is a REST request that returns JSON.
+Nadeau and Gray (2013) trace SDN from OpenFlow to commercial products and show how a central controller gives network-wide visibility through APIs. Their account of the northbound REST interface is relevant to our code, because every external call in it is also a REST request that returns JSON.
 
-Model-driven programmability is the other half of this field. NETCONF (RFC 6241; Enns et al., 2011) is a protocol for installing, changing and deleting the configuration of network devices, using remote procedure calls encoded in XML. YANG (RFC 7950; Bjorklund, 2016) is the data modeling language that defines the structure of the configuration and state data that NETCONF carries. Together they replace screen-scraping of CLI output with typed, validated data. This project does not use them, because it has no network device to configure (see Section 2). It uses the same discipline on a smaller scale: `api_client.py` accepts only the JSON fields it expects and raises `ApiError` for anything else, which is the application-level version of validating data against a model.
+Model-driven programmability is the other half of this field. NETCONF (RFC 6241; Enns et al., 2011) is a protocol for installing, changing and deleting the configuration of network devices, using remote procedure calls encoded in XML. YANG (RFC 7950; Bjorklund, 2016) is the data modeling language that defines the structure of the configuration and state data that NETCONF carries. Together they replace screen-scraping of CLI output with typed, validated data. This project does not use them, because it has no network device to configure (see Section 2). It uses the same discipline on a smaller scale: `api_client.py` reads only the fields it needs and raises `ApiError` when the response is missing the expected `route` object or reports an error status, a simple application-level check in place of model validation.
 
-Jackson et al. (2020) is the official cert guide for the DevNet Associate exam and the main academic reference for IT26210. It covers Python, REST APIs, Git, CI/CD and the Webex API in one place, which is the set of skills this project exercises. We used it to decide on the tools (Python, Git, Jenkins, Webex) and for its explanation of authentication with bearer tokens, which `notifier.py` uses.
+Jackson et al. (2020) is the official cert guide for the DevNet Associate exam and a core reference for the DevNet-style topics of this course. It covers Python, REST APIs, Git, CI/CD and the Webex API in one place, which is the set of skills this project exercises. We used it to decide on the tools (Python, Git, Jenkins, Webex) and for its explanation of authentication with bearer tokens, which `notifier.py` uses.
 
 ## 3.2 REST APIs and Python Integration
 
@@ -87,7 +87,7 @@ Fielding (2000) defined Representational State Transfer (REST) as an architectur
 
 Masse (2011) turns those constraints into practical rules for resource naming, HTTP methods and status codes. We used the status code rules when deciding how to treat responses: `_get_json` treats any status other than 200 as an error, and the notifier treats a status of 400 or above from Webex as a failure to report. The book also helped us read the URL and query-parameter style of the MapQuest and ipapi.co endpoints.
 
-The Requests documentation (Reitz & the Requests maintainers, n.d.) describes `requests.get`, query parameters, timeouts and the `requests.RequestException` hierarchy. All three network calls in the project use it, each with `timeout=10`, and the exception hierarchy lets the code turn any network problem into one error type.
+The Requests documentation (Reitz & the Requests maintainers, n.d.) describes `requests.get`, query parameters, timeouts and the `requests.RequestException` hierarchy. All three network calls in the project use it, each with `timeout=10`, and the exception hierarchy lets `api_client.py` turn any network problem into one error type.
 
 The MapQuest Directions API documentation (MapQuest, n.d.) specifies the `/directions/v2/route` endpoint, the `key`, `from`, `to` and `unit` parameters and the `route` object in the response, with `distance`, `formattedTime` and `fuelUsed`. `get_route_info` is built directly from it, and it also reads the `statuscode` field of the `info` object, where a nonzero value means the route request failed even though the HTTP status is 200. Emanuel's directions feature reads the turn-by-turn `maneuvers` of the same response.
 
@@ -107,7 +107,7 @@ The GitHub documentation on pull requests (GitHub, n.d.-a) and on merge methods 
 
 ## 3.4 Agile, Scrum and Software Testing
 
-The Scrum Guide (Schwaber & Sutherland, 2020) defines the roles, events and artifacts of Scrum: the sprint, sprint planning, the daily scrum, the sprint review, the retrospective, and the product and sprint backlogs. We adopted a lighter version of it. We worked in three sprints, with a Scrum Leader who plans the sprint, keeps the backlog and approves pull requests, and a Recorder who keeps the meeting notes. Our check-ins are asynchronous because the team's class schedules conflict, and the weekly Google Meet takes the place of a sprint review and planning session.
+The Scrum Guide (Schwaber & Sutherland, 2020) defines the roles, events and artifacts of Scrum: the sprint, sprint planning, the daily scrum, the sprint review, the retrospective, and the product and sprint backlogs. We adopted a lighter version of it. We worked in three sprints, with a Scrum Leader who plans the sprint, keeps the backlog and coordinates reviews, and a Recorder who keeps the meeting notes. Our check-ins are asynchronous because the team's class schedules conflict, and the weekly Google Meet serves as the planning and review point.
 
 The GitHub Projects documentation (GitHub, n.d.-c) describes boards with custom columns and cards linked to issues and pull requests. Our Kanban board uses four columns, Backlog, In Progress, In Review and Done.
 
@@ -170,7 +170,7 @@ All code is hosted in the public repository https://github.com/ichigokekiii/soci
 - `fix/*`: a bug fix.
 - `docs/*`: documentation, including this paper.
 
-**Pull request and review.** The author opens a pull request that describes the change. At least one other member reads the diff, comments in the review and approves. The Scrum Leader approves the pull requests and the author merges with **Squash and merge**. Merging is allowed only this way. The reason is practical: a plain merge commit is authored by the person who clicks the merge button, while a squashed commit keeps the pull request author. The Webex message names the commit author, so squash-merge makes it name the member who wrote the change.
+**Pull request and review.** The author opens a pull request that describes the change. At least one other member reads the diff, comments in the review and approves. Another member always reviews, so the Scrum Leader's own pull request is approved by a teammate, and the change is merged with **Squash and merge**. Merging is allowed only this way. The reason is practical: a plain merge commit is authored by the person who clicks the merge button, while a squashed commit keeps the pull request author. The Webex message names the commit author, so squash-merge makes it name the member who wrote the change.
 
 **Merge conflicts are avoided by design.** Each member's feature is a new module with its own test file (`directions.py`, `validators.py`, `trip_summary.py`), so two pull requests rarely touch the same lines.
 
@@ -324,11 +324,13 @@ The Social Coding Collaboration App met its general objective: a collaboratively
 6. **Rotate roles in future sprints.** Rotating the Scrum Leader role would let every member practice planning and coordination alongside coding.
 7. **Replace polling with a GitHub webhook on a public Jenkins.** Builds would start immediately after a merge, and the one-minute polling delay would go away.
 
+**Scaling for an enterprise environment.** To scale this for enterprise use, the team would host Jenkins on a managed server with an agent pool (Recommendations 2 and 5), keep the Webex token and MapQuest key in a managed secrets store instead of Jenkins credentials, and trigger builds with a webhook (Recommendation 7).
+
 # 6. References
 
 <div class="refs">
 
-Abuelenain, K., Doering, J., Huang, R., & Yuan, A. (2021). *Network programmability and automation fundamentals*. Cisco Press.
+Abuelenain, K., Doyle, J., Karneliuk, A., & Jain, V. (2021). *Network programmability and automation fundamentals*. Cisco Press.
 
 Bjorklund, M. (Ed.). (2016). *YANG 1.1 data modeling language* (RFC 7950). Internet Engineering Task Force. https://www.rfc-editor.org/info/rfc7950
 
