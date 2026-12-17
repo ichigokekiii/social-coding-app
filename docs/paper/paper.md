@@ -186,7 +186,7 @@ Figure 5 shows a reviewed pull request and Figure 6 shows the commit history.
 
 ![A pull request reviewed and approved by a teammate, then squash-merged by its author.](screenshots/pr-review.png){width=62%}
 
-![Commit history on `main` in the public repository, showing the commit type prefixes and commits from two authors.](screenshots/commit-history.png){width=70%}
+![Commit history on `main` in the public repository, showing the commit type prefixes and commits from three authors.](screenshots/commit-history.png){width=70%}
 
 ## 4.4 Testing and CI/CD Pipeline
 
@@ -296,11 +296,11 @@ def send_webex_message(text, token, room_id, session=requests):
 
 The message names the commit author (read from `git log -1 --format=%an`), the branch, the build number and the build URL. The Webex payload uses the `markdown` field, so the author name is shown in bold. Figure 7 shows the stage view of a passing build, Figure 8 shows the Webex space and Figure 9 shows a failed build.
 
-![Jenkins stage view of build #1 on `main`. Every stage passed, including the Post Actions stage that sends the Webex message.](screenshots/jenkins-stage-view.png){width=70%}
+![Jenkins stage view of build #1 on `main`. Every stage passed, including the Post Actions stage that sends the Webex message.](screenshots/jenkins-stage-view.png){width=62%}
 
-![The Webex space after two builds. The bot reports a passing build on `main` and a failing build on a demo branch, and each message names the commit author.](screenshots/webex-space.png){width=70%}
+![The Webex space after four announced builds. Each message names the commit author, and the builds after the squash merges name Emanuel and Luis. The failed build ran on a demo branch.](screenshots/webex-space.png){width=68%}
 
-![A failed Jenkins build. The Run Unit Tests stage fails on a deliberately broken test, so the build is red.](screenshots/jenkins-failed-build.png){width=85%}
+![A failed Jenkins build. The Run Unit Tests stage fails on a deliberately broken test, so the build is red.](screenshots/jenkins-failed-build.png){width=76%}
 
 # 5. Conclusion with Recommendation
 
