@@ -9,7 +9,7 @@ def main():
     if len(sys.argv) != 3:
         print("usage: render_mermaid.py <in.mmd> <out.png>", file=sys.stderr); return 2
     src = open(sys.argv[1], encoding="utf-8").read()
-    page_html = (f'<html><body style="margin:0;background:#fff"><div id="w" style="display:inline-block;padding:12px">'
+    page_html = (f'<html><body style="margin:0;background:#fff"><div id="w" style="width:1500px;padding:12px">'
                  f'<pre class="mermaid">{html.escape(src)}</pre></div>'
                  f'<script src="{CDN}"></script></body></html>')
     try:

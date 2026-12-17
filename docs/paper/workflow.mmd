@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor Member
+  participant GitHub
+  actor Reviewer
+  participant Jenkins
+  participant Webex
+  Member->>GitHub: push feature branch
+  Member->>GitHub: open Pull Request
+  Reviewer->>GitHub: review comment
+  Reviewer->>GitHub: approve
+  Member->>GitHub: squash and merge into main
+  Jenkins->>GitHub: poll SCM, detect new commit
+  GitHub-->>Jenkins: checkout main
+  Jenkins->>Jenkins: install venv, run unit tests
+  Jenkins->>Webex: POST /v1/messages (notifier.py)
+  Webex-->>Member: message names the commit author

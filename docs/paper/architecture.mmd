@@ -1,0 +1,35 @@
+flowchart TB
+  subgraph TL["Team laptops"]
+    M["John / Emanuel / Luis"]
+  end
+  subgraph GH["GitHub"]
+    FB["feature/* branch"] --> PR["Pull Request + review"]
+    PR -->|"squash-merge"| MAIN["main"]
+  end
+  subgraph JK["Jenkins on John's MacBook"]
+    direction LR
+    PL["Poll SCM every minute"] --> CO["Checkout"] --> IN["Install (venv + pip)"] --> UT["unittest discover"]
+  end
+  NT["notifier.py"]
+  subgraph WX["Webex space"]
+    MSG["✅ author build #N PASSED<br/>❌ author build #N FAILED"]
+  end
+  subgraph CLI["CLI app"]
+    direction LR
+    AC["api_client.py"]
+    DR["directions.py"]
+    TS["trip_summary.py"]
+    VA["validators.py"]
+    DR --> AC
+    TS --> AC
+    VA --> DR
+  end
+  MQ["MapQuest Directions API"]
+  IP["ipapi.co"]
+  M -->|"git push feature branch"| FB
+  MAIN -->|"commit detected (git poll / webhook)"| PL
+  UT -->|"post: SUCCESS / FAILURE"| NT
+  NT -->|"HTTPS REST, JSON"| MSG
+  AC -->|"HTTPS REST, JSON"| MQ
+  AC -->|"HTTPS REST, JSON"| IP
+  MAIN -.->|"code"| CLI
