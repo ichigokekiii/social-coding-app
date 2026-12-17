@@ -68,6 +68,20 @@ class RouteTests(unittest.TestCase):
         with self.assertRaises(ApiError):
             get_route_info('Manila', 'Quezon City')
 
+    @patch('api_client.requests.get')
+    def test_route_non_json_body_raises(self, mock_get):
+        resp = fake_response({})
+        resp.json.side_effect = ValueError("not json")
+        mock_get.return_value = resp
+        with self.assertRaises(ApiError):
+            get_route_info('Manila', 'Quezon City')
+
+    @patch('api_client.requests.get')
+    def test_route_null_info_raises_api_error(self, mock_get):
+        mock_get.return_value = fake_response({'info': None})
+        with self.assertRaises(ApiError):
+            get_route_info('Manila', 'Quezon City')
+
 
 class IpTests(unittest.TestCase):
     @patch('api_client.requests.get')
@@ -114,6 +128,13 @@ class MainTests(unittest.TestCase):
             code = api_client.main(['route', 'A', 'B'])
         self.assertEqual(code, 1)
         self.assertIn('boom', err.getvalue())
+
+    def test_main_route_missing_destination_returns_1(self):
+        err = io.StringIO()
+        with redirect_stderr(err):
+            code = api_client.main(['route', 'A', '--metric'])
+        self.assertEqual(code, 1)
+        self.assertIn('usage', err.getvalue())
 
 
 if __name__ == '__main__':

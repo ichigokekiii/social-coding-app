@@ -21,7 +21,10 @@ def _get_json(session, url, **kwargs):
         raise ApiError(f"Network error: {exc}") from exc
     if response.status_code != 200:
         raise ApiError(f"HTTP {response.status_code} from {url}")
-    return response.json()
+    try:
+        return response.json()
+    except ValueError as exc:
+        raise ApiError(f"Invalid JSON from {url}") from exc
 
 
 def get_route_info(origin, destination, unit="m", session=requests):
@@ -29,9 +32,9 @@ def get_route_info(origin, destination, unit="m", session=requests):
     params = {"key": os.environ.get("MAPQUEST_KEY", ""),
               "from": origin, "to": destination, "unit": unit}
     data = _get_json(session, MAPQUEST_URL, params=params)
-    status = data.get("info", {}).get("statuscode", 0)
+    status = (data.get("info") or {}).get("statuscode", 0)
     if "route" not in data or status != 0:
-        messages = data.get("info", {}).get("messages") or []
+        messages = (data.get("info") or {}).get("messages") or []
         raise ApiError(f"MapQuest error {status}: {'; '.join(messages) or 'no route found'}")
     route = data["route"]
     return {"distance": route["distance"],
@@ -53,9 +56,12 @@ def main(argv):
     """Command line entry point. Returns the exit code."""
     usage = "usage: api_client.py route <from> <to> [--metric] | ip [address]"
     try:
-        if len(argv) >= 3 and argv[0] == "route":
+        places = [a for a in argv[1:] if a != "--metric"]
+        if argv and argv[0] == "route":
+            if len(places) != 2:
+                print(usage, file=sys.stderr)
+                return 1
             metric = "--metric" in argv
-            places = [a for a in argv[1:] if a != "--metric"]
             result = get_route_info(places[0], places[1], "k" if metric else "m")
             label = "km" if metric else "mi"
             print(f"Distance: {result['distance']} {label}")
