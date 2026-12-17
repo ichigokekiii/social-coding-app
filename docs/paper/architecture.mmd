@@ -1,35 +1,9 @@
 flowchart TB
-  subgraph TL["Team laptops"]
-    M["John / Emanuel / Luis"]
-  end
-  subgraph GH["GitHub"]
-    FB["feature/* branch"] --> PR["Pull Request + review"]
-    PR -->|"squash-merge"| MAIN["main"]
-  end
-  subgraph JK["Jenkins on John's MacBook"]
-    direction LR
-    PL["Poll SCM every minute"] --> CO["Checkout"] --> IN["Install (venv + pip)"] --> UT["unittest discover"]
-  end
-  NT["notifier.py"]
-  subgraph WX["Webex space"]
-    MSG["✅ author build #N PASSED<br/>❌ author build #N FAILED"]
-  end
-  subgraph CLI["CLI app"]
-    direction LR
-    AC["api_client.py"]
-    DR["directions.py"]
-    TS["trip_summary.py"]
-    VA["validators.py"]
-    DR --> AC
-    TS --> AC
-    VA --> DR
-  end
-  MQ["MapQuest Directions API"]
-  IP["ipapi.co"]
-  M -->|"git push feature branch"| FB
-  MAIN -->|"commit detected (git poll / webhook)"| PL
-  UT -->|"post: SUCCESS / FAILURE"| NT
-  NT -->|"HTTPS REST, JSON"| MSG
-  AC -->|"HTTPS REST, JSON"| MQ
-  AC -->|"HTTPS REST, JSON"| IP
-  MAIN -.->|"code"| CLI
+  M["John / Emanuel / Luis<br/>(team laptops)"] -->|"git push feature branch"| PR["GitHub<br/>Pull Request + review"]
+  PR -->|"squash-merge"| MAIN["GitHub<br/>main branch"]
+  MAIN -->|"commit detected<br/>(poll every minute / webhook)"| JK["Jenkins on John's MacBook<br/>Checkout, Install (venv + pip), unittest discover"]
+  JK -->|"post: SUCCESS / FAILURE"| NT["notifier.py"]
+  NT -->|"HTTPS REST, JSON"| WX["Webex space<br/>build #N PASSED / FAILED, names the author"]
+  MAIN -.->|"code"| CLI["CLI app<br/>api_client.py, directions.py,<br/>trip_summary.py, validators.py"]
+  CLI -->|"HTTPS REST, JSON"| MQ["MapQuest Directions API"]
+  CLI -->|"HTTPS REST, JSON"| IP["ipapi.co"]
