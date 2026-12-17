@@ -63,6 +63,13 @@ class RouteTests(unittest.TestCase):
         with self.assertRaises(ApiError):
             get_route_info('Manila', 'Quezon City')
 
+    @patch('api_client.requests.get')
+    def test_network_error_hides_api_key(self, mock_get):
+        mock_get.side_effect = requests.ConnectionError('failed: https://x/?key=SECRET')
+        with self.assertRaises(ApiError) as ctx:
+            get_route_info('Manila', 'Quezon City')
+        self.assertNotIn('SECRET', str(ctx.exception))
+
     @patch('api_client.requests.get', side_effect=requests.ConnectionError)
     def test_route_network_error_raises(self, mock_get):
         with self.assertRaises(ApiError):

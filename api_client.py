@@ -18,7 +18,7 @@ def _get_json(session, url, **kwargs):
     try:
         response = session.get(url, timeout=TIMEOUT, **kwargs)
     except requests.RequestException as exc:
-        raise ApiError(f"Network error: {exc}") from exc
+        raise ApiError(f"Network error contacting {url}: {type(exc).__name__}") from exc
     if response.status_code != 200:
         raise ApiError(f"HTTP {response.status_code} from {url}")
     try:

@@ -53,6 +53,8 @@ Tests never touch the network; HTTP calls are mocked.
 
 Jenkins watches `main` (polling every minute, plus a GitHub webhook if reachable). On each merge it creates a venv, runs the unit tests, then runs `notifier.py`. The notifier posts a pass or fail message with the commit author, build number, branch and Jenkins build link to the Webex room. If Webex is down, the build result does not change. The bot token and room ID live only in Jenkins credentials (`webex-bot-token`, `webex-room-id`). Setup steps: [docs/jenkins-setup.md](docs/jenkins-setup.md).
 
+**Before the demo:** each member sets their full name in their GitHub profile and runs `git config --global user.name "Full Name"`, so Webex shows real names. Do one dry-run merge before recording.
+
 ## Branching and commits
 
 - Work on a branch, open a pull request, get one review.

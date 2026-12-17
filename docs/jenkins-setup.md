@@ -24,6 +24,7 @@ Every command here is safe to run again.
 
    John types these into Jenkins himself. They are never committed to git or shared in chat.
 6. New Item, name `social-coding-app`, type **Pipeline**. Under Pipeline choose **Pipeline script from SCM**, SCM **Git**, Repository URL `<GITHUB_REPO_URL>`, Branch `*/main`, Script Path `Jenkinsfile`. Save.
+   The repo should be public. If it is private, first add a Jenkins **Username with password** credential (GitHub username plus a personal access token) and select it under the Repository URL, otherwise the first build cannot clone.
 7. Click **Build Now** once. This makes Jenkins read the Jenkinsfile and arm `pollSCM`, which then checks GitHub every minute.
 8. Test: merge a PR into `main`. Within about a minute a build runs and Webex shows the commit author.
 
@@ -34,3 +35,7 @@ brew install ngrok
 ngrok http 8080
 ```
 In GitHub: Settings, Webhooks, Add webhook. Payload URL `https://<ngrok-host>/github-webhook/`, content type `application/json`, "Just the push event". Polling still works if ngrok is off.
+
+## Before the demo
+
+The Webex message names `git log -1 --format=%an`, which after a squash-merge is the PR author's GitHub profile name. Each member should set their full name in their GitHub profile and run `git config --global user.name "Full Name"` on their machine. Do one dry-run merge before recording.
