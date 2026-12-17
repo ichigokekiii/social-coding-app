@@ -1,0 +1,7 @@
+.refs p { padding-left: 0.5in; text-indent: -0.5in; word-wrap: break-word; }
+.title-page { padding-top: 0.4in; }
+.title-page h1 { font-size: 20pt; }
+h1, h2, h3 { page-break-after: avoid; }
+tr { page-break-inside: avoid; }
+h1 { page-break-before: auto; margin-top: 18pt; }
+.title-page h1 { margin-top: 0; }
