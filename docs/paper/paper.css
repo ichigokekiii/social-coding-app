@@ -5,3 +5,15 @@ h1, h2, h3 { page-break-after: avoid; }
 tr { page-break-inside: avoid; }
 h1 { page-break-before: auto; margin-top: 18pt; }
 .title-page h1 { margin-top: 0; }
+
+/* Table of contents */
+nav#TOC ul { list-style: none; padding-left: 0; margin: 0; }
+nav#TOC ul ul { padding-left: 0.3in; }
+nav#TOC li { margin: 4pt 0; }
+nav#TOC > ul > li { margin-top: 8pt; }
+nav#TOC a { color: #000; text-decoration: none; }
+nav#TOC > ul > li > .toc-row { font-weight: bold; }
+.toc-title { text-align: center; font-size: 14pt; margin: 0 0 14pt; }
+.toc-row { display: flex; align-items: baseline; }
+.toc-row .dots { flex: 1; border-bottom: 0.75pt dotted #777; margin: 0 4pt; position: relative; top: -3pt; }
+.toc-row .pg { min-width: 0.3in; text-align: right; }
