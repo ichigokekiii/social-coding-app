@@ -184,9 +184,9 @@ Commit convention. Messages start with a type: `feat:`, `test:`, `fix:`, `docs:`
 
 Figure 5 shows a reviewed pull request and Figure 6 shows the commit history.
 
-![A pull request with a review and approval before squash and merge.](screenshots/pr-review.png){width=70%}
+![A pull request reviewed and approved by a teammate, then squash-merged by its author.](screenshots/pr-review.png){width=62%}
 
-![Commit history on `main` in the public repository, showing the commit type prefixes.](screenshots/commit-history.png){width=85%}
+![Commit history on `main` in the public repository, showing the commit type prefixes and commits from two authors.](screenshots/commit-history.png){width=70%}
 
 ## 4.4 Testing and CI/CD Pipeline
 
